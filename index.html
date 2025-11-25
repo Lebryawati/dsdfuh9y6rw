@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Laboratorium Fisika Teori & Komputasi - Universitas Hasanuddin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --blue-bg:#0b1e46;
+  --bright-blue:#1c4beb;
+  --accent-red:#b40000;
+  --white:#ffffff;
+  --glass:rgba(255,255,255,0.2);
+  --radius:16px;
+  --shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* === GLOBAL === */
+body{
+  margin:0;
+  font-family:Inter,system-ui;
+  color:white;
+  background:var(--bright-blue);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* === GALAXY ANIMATION BACKGROUND === */
+.stars, .twinkling {
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+}
+
+.stars {
+  background:url('https://i.ibb.co/5nLZqGC/stars.png') repeat;
+  animation:starsMove 80s linear infinite;
+}
+
+.twinkling {
+  background:url('https://i.ibb.co/VgJfW6h/twinkling.png') repeat;
+  animation:twinklingMove 200s linear infinite;
+}
+
+@keyframes starsMove { from {background-position:0 0;} to {background-position:-3000px 0;} }
+@keyframes twinklingMove { from {background-position:0 0;} to {background-position:3000px 0;} }
+
+/* === LAYOUT === */
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:22px;
+  position:relative;
+  z-index:10;
+}
+
+/* === HEADER === */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--glass);
+  padding:18px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(8px);
+}
+
+/* === LOGO === */
+.logo{
+  width:64px;
+  height:64px;
+  border-radius:12px;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:18px;
+  font-weight:700;
+  color:#b40000;
+  font-family:Montserrat;
+}
+
+/* === NAVBAR === */
+nav{
+  display:flex;
+  gap:8px;
+}
+.navbtn{
+  background:var(--accent-red);
+  color:white;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  border:none;
+}
+.navbtn.active{
+  background:white;
+  color:var(--accent-red);
+}
+
+/* === CARD / SECTION === */
+.card{
+  background:rgba(0,0,0,0.25);
+  padding:20px;
+  border-radius:16px;
+  margin-top:20px;
+  box-shadow:var(--shadow);
+}
+
+/* === MEMBER CARDS === */
+.member-card{
+  display:flex;
+  justify-content:space-between;
+  background:rgba(255,255,255,0.2);
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:14px;
+}
+.avatar{width:70px;height:70px;border-radius:10px;object-fit:cover}
+
+/* === GALLERY === */
+#gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;
+}
+#gallery img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* === UPLOAD BUTTON === */
+.file-upload{
+  margin-bottom:10px;
+  padding:10px;
+  border-radius:12px;
+}
+
+footer{
+  text-align:center;
+  margin-top:40px;
+  font-size:13px;
+  opacity:.7;
+}
+</style>
+</head>
+<body>
+
+<!-- GALAXY BACKGROUND -->
+<div class="stars"></div>
+<div class="twinkling"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/id/5/52/Logo_Unhas.png"
+        style="width:56px;height:56px;object-fit:contain;" />
+      </div>
+      <div>
+        <h2 style="margin:0;font-family:Montserrat">Lab Fisika Teori & Komputasi</h2>
+        <small>Universitas Hasanuddin</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="navbtn active" data-target="home">Beranda</button>
+      <button class="navbtn" data-target="profile">Profil Lab</button>
+      <button class="navbtn" data-target="members">Anggota</button>
+      <button class="navbtn" data-target="gallery">Galeri</button>
+    </nav>
+  </header>
+
+
+  <!-- BERANDA -->
+  <section id="home" class="card">
+    <h3>Selamat Datang</h3>
+    <p>
+      Selamat datang di portal resmi Laboratorium Fisika Teori & Komputasi Universitas Hasanuddin.
+      Tempat dimana ide, penelitian, dan simulasi komputasi bertemu untuk memahami alam semesta
+      mulai dari skala subatom sampai kosmologi.
+    </p>
+  </section>
+
+
+  <!-- PROFIL LAB -->
+  <section id="profile" class="card" style="display:none">
+    <h3>Profil Laboratorium</h3>
+    <p>
+      Laboratorium Fisika Teori & Komputasi Universitas Hasanuddin berfokus pada penelitian
+      berbasis teori fisika dan pemodelan komputasi. Bidang riset meliputi:
+    </p>
+
+    <ul>
+      <li>Fisika Teori Medan</li>
+      <li>Simulasi Lubang Hitam & Relativitas</li>
+      <li>Fisika Material & Nanostruktur</li>
+      <li>Pemodelan Numerik Sistem Kompleks</li>
+      <li>Machine Learning dalam Fisika</li>
+    </ul>
+
+    <p>
+      Laboratorium ini menjadi wadah kolaborasi dosen, mahasiswa, serta peneliti dalam
+      mengembangkan metode teoretis modern dan simulasi komputasi untuk memahami berbagai
+      fenomena fisika tingkat lanjut.
+    </p>
+  </section>
+
+
+  <!-- ANGGOTA -->
+  <section id="members" class="card" style="display:none">
+    <h3>Data Anggota</h3>
+
+    <input type="text" id="search" placeholder="Cari nama..." class="file-upload">
+    <div id="memberList"></div>
+
+    <button onclick="addDummy()" class="file-upload">Tambah Contoh</button>
+  </section>
+
+
+  <!-- GALERI -->
+  <section id="gallery" class="card" style="display:none">
+    <h3>Galeri Kegiatan & Visualisasi</h3>
+    <input type="file" id="imgUpload" accept="image/*" class="file-upload">
+    <div id="imgArea"></div>
+  </section>
+
+
+  <footer>
+    © <span id="year"></span> Laboratorium Fisika Teori & Komputasi — Universitas Hasanuddin
+  </footer>
+</div>
+
+<script>
+/* === NAV === */
+const navBtns=document.querySelectorAll('.navbtn');
+const sections=['home','profile','members','gallery'];
+
+navBtns.forEach(btn=>{
+  btn.onclick=()=>{
+    navBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+
+    sections.forEach(s=>{
+      document.getElementById(s).style.display=
+        s===btn.dataset.target?'':'none';
+    });
+  };
+});
+
+/* === YEAR === */
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* === MEMBERS === */
+let members=[
+  {name:"Dr. Andi Pratama",role:"Dosen"},
+  {name:"Siti Nurhayati",role:"Mahasiswa S2"},
+  {name:"Rizky Firmansyah",role:"Mahasiswa S1"}
+];
+
+function renderMembers(){
+  const list=document.getElementById("memberList");
+  const search=document.getElementById("search").value.toLowerCase();
+  list.innerHTML="";
+
+  members
+  .filter(m=>m.name.toLowerCase().includes(search))
+  .forEach(m=>{
+    list.innerHTML+=`
+      <div class="member-card">
+        <div><strong>${m.name}</strong><br>${m.role}</div>
+      </div>`;
+  });
+}
+renderMembers();
+
+document.getElementById("search").oninput=renderMembers;
+
+function addDummy(){
+  members.push({name:"Nama Baru",role:"Mahasiswa"});
+  renderMembers();
+}
+
+/* === GALLERY UPLOAD === */
+document.getElementById("imgUpload").onchange=e=>{
+  const file=e.target.files[0];
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=document.createElement("img");
+    img.src=ev.target.result;
+    document.getElementById("imgArea").appendChild(img);
+  };
+  reader.readAsDataURL(file);
+};
+</script>
+
+</body>
+</html>
